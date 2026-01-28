@@ -1,0 +1,40 @@
+## Build generated
+.build/
+DerivedData/
+build/
+
+## Various settings
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+xcuserdata/
+
+## Other
+*.moved-aside
+*.xcuserstate
+.DS_Store
+
+## Obj-C/Swift specific
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+## Playgrounds
+timeline.xctimeline
+playground.xcworkspace
+
+## Swift Package Manager
+# .swiftpm is generally ignored, although it might contain shared schemes
+.swiftpm/
+# The Package.resolved file records exact dependency versions. 
+# It is generally recommended to commit this file for reproducible builds across a team, 
+# but some library packages may choose to ignore it.
+# If you choose to ignore it, uncomment the following line:
+# Package.resolved
+
