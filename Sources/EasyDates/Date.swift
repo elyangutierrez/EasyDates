@@ -128,5 +128,41 @@ extension Date {
         
         return ""
     }
+    
+    /// Date chaining
+    
+    func today() -> Date {
+        let startOfDay = Calendar.current.startOfDay(for: self)
+        return startOfDay
+    }
+    
+    func next(_ day: Day) -> Date {
+        var nextDay = Date()
+        
+        var components = DateComponents()
+        components.weekday = day.mapDayToInt
+        
+        if let nextMatchingDay = Calendar.current.nextDate(after: self, matching: components, matchingPolicy: .nextTimePreservingSmallerComponents) {
+            nextDay = nextMatchingDay
+        }
+        
+        return nextDay
+    }
+    
+    func at(_ time: String) -> Date {
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "HH:mm"
+        dateFormatter.locale = Locale(identifier: "en_US_POSIX")
+        
+        return dateFormatter.date(from: time) ?? Date()
+    }
+    
+    func after() -> Date {
+        return Calendar.current.date(byAdding: .day, value: 1, to: self) ?? self
+    }
+    
+    func before() -> Date {
+        return Calendar.current.date(byAdding: .day, value: -1, to: self) ?? self
+    }
 }
 
