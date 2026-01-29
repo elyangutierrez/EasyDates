@@ -164,5 +164,111 @@ extension Date {
     func before() -> Date {
         return Calendar.current.date(byAdding: .day, value: -1, to: self) ?? self
     }
+    
+    /// Interval checking
+    
+    func isStartOfHour() -> Bool {
+        let hour = Calendar.current.dateInterval(of: .hour, for: self)
+        
+        if let hour = hour {
+            let firstMinuteOfHour = hour.start
+            
+            return self == firstMinuteOfHour
+        }
+        
+        return false
+    }
+    
+    func isEndOfHour() -> Bool {
+        let hour = Calendar.current.dateInterval(of: .hour, for: self)
+        
+        if let hour = hour {
+            let lastMinuteOfHour = hour.end
+            
+            return self == lastMinuteOfHour
+        }
+        
+        return false
+    }
+    
+    func isStartOfDay() -> Bool {
+        let day = Calendar.current.dateInterval(of: .day, for: self)
+        
+        if let day = day {
+            let firstSecondOfDay = day.start
+            
+            return self == firstSecondOfDay
+        }
+        
+        return false
+    }
+    
+    func isEndOfDay() -> Bool {
+        let day = Calendar.current.dateInterval(of: .day, for: self)
+        
+        if let day = day {
+            let lastSecondOfDay = day.end
+            
+            return self == lastSecondOfDay
+        }
+        
+        return false
+    }
+    
+    func isStartOfWeek() -> Bool {
+        return Calendar.current.component(.day, from: self) == 1
+    }
+    
+    func isEndOfWeek() -> Bool {
+        return Calendar.current.component(.day, from: self) == 7
+    }
+    
+    func isStartOfMonth() -> Bool {
+        let month = Calendar.current.dateInterval(of: .month, for: self)
+        
+        if let month = month {
+            let firstDayOfMonth = month.start
+            
+            return Calendar.current.isDate(self, inSameDayAs: firstDayOfMonth)
+        }
+        
+        return false
+    }
+    
+    func isEndOfMonth() -> Bool {
+        let month = Calendar.current.dateInterval(of: .month, for: self)
+        
+        if let month = month {
+            let lastDayOfMonth = month.end
+            
+            return Calendar.current.isDate(self, inSameDayAs: lastDayOfMonth)
+        }
+        
+        return false
+    }
+    
+    func isStartOfYear() -> Bool {
+        let year = Calendar.current.dateInterval(of: .year, for: self)
+        
+        if let year = year {
+            let firstDayOfYear = year.start
+            
+            return Calendar.current.isDate(self, inSameDayAs: firstDayOfYear)
+        }
+        
+        return false
+    }
+    
+    func isEndOfYear() -> Bool {
+        let year = Calendar.current.dateInterval(of: .year, for: self)
+        
+        if let year = year {
+            let firstDayOfYear = year.end
+            
+            return Calendar.current.isDate(self, inSameDayAs: firstDayOfYear)
+        }
+        
+        return false
+    }
 }
 
