@@ -9,7 +9,7 @@ import Foundation
 
 extension Date {
     
-    /// Day checking
+    // Day checking
     
     var isWeekday: Bool {
         return !Calendar.current.isDateInWeekend(self)
@@ -43,7 +43,7 @@ extension Date {
         return Calendar.current.component(.weekday, from: self) == 7
     }
     
-    /// Comparing dates
+    // Comparing dates
     
     func isAmountOfDaysFromNow(_ amountOfDays: Int) -> Bool {
         let currentDay = Calendar.current.startOfDay(for: Date())
@@ -61,7 +61,7 @@ extension Date {
         return Calendar.current.isDate(self, inSameDayAs: targetDate)
     }
     
-    /// Dates that have / will take place, dates in past / in future
+    // Dates that have / will take place, dates in past / in future
 
     func timeAgo() -> String {
         let components = Calendar.current.dateComponents([.day, .hour, .minute, .second], from: self, to: Date())
@@ -129,7 +129,7 @@ extension Date {
         return ""
     }
     
-    /// Date chaining
+    // Date chaining
     
     func today() -> Date {
         let startOfDay = Calendar.current.startOfDay(for: self)
@@ -165,62 +165,34 @@ extension Date {
         return Calendar.current.date(byAdding: .day, value: -1, to: self) ?? self
     }
     
-    /// Interval checking
+    // Interval checking
     
     func isStartOfHour() -> Bool {
-        let hour = Calendar.current.dateInterval(of: .hour, for: self)
-        
-        if let hour = hour {
-            let firstMinuteOfHour = hour.start
-            
-            return self == firstMinuteOfHour
-        }
-        
-        return false
+        let components = Calendar.current.dateComponents([.minute, .second], from: self)
+        return components.minute == 0 && components.second == 0
     }
     
     func isEndOfHour() -> Bool {
-        let hour = Calendar.current.dateInterval(of: .hour, for: self)
-        
-        if let hour = hour {
-            let lastMinuteOfHour = hour.end
-            
-            return self == lastMinuteOfHour
-        }
-        
-        return false
+        let components = Calendar.current.dateComponents([.minute, .second], from: self)
+        return components.minute == 59 && components.second == 59
     }
     
     func isStartOfDay() -> Bool {
-        let day = Calendar.current.dateInterval(of: .day, for: self)
-        
-        if let day = day {
-            let firstSecondOfDay = day.start
-            
-            return self == firstSecondOfDay
-        }
-        
-        return false
+        let components = Calendar.current.dateComponents([.hour, .minute, .second], from: self)
+        return components.hour == 0 && components.minute == 0 && components.second == 0
     }
     
     func isEndOfDay() -> Bool {
-        let day = Calendar.current.dateInterval(of: .day, for: self)
-        
-        if let day = day {
-            let lastSecondOfDay = day.end
-            
-            return self == lastSecondOfDay
-        }
-        
-        return false
+        let components = Calendar.current.dateComponents([.hour, .minute, .second], from: self)
+        return components.hour == 23 && components.minute == 59 && components.second == 59
     }
     
     func isStartOfWeek() -> Bool {
-        return Calendar.current.component(.day, from: self) == 1
+        return Calendar.current.component(.weekday, from: self) == 1
     }
     
     func isEndOfWeek() -> Bool {
-        return Calendar.current.component(.day, from: self) == 7
+        return Calendar.current.component(.weekday, from: self) == 7
     }
     
     func isStartOfMonth() -> Bool {
