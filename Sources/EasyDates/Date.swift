@@ -16,7 +16,7 @@ extension Date {
     }
     
     var isSunday: Bool {
-        return Calendar.current.component(.day, from: self) == 1
+        return Calendar.current.component(.weekday, from: self) == 1
     }
     
     var isMonday: Bool {
@@ -40,7 +40,7 @@ extension Date {
     }
     
     var isSaturday: Bool {
-        return Calendar.current.component(.day, from: self) == 7
+        return Calendar.current.component(.weekday, from: self) == 7
     }
     
     /// Comparing dates
