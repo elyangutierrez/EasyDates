@@ -149,6 +149,12 @@ extension Date {
         return nextDay
     }
     
+    func next(_ day: Day, _ weeksFromNow: Int) -> Date {
+        let nextDay = self.next(day)
+        
+        return Calendar.current.date(byAdding: .weekOfYear, value: weeksFromNow, to: nextDay) ?? nextDay
+    }
+    
     func at(_ time: String) -> Date {
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "HH:mm"
