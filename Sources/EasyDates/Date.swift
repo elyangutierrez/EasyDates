@@ -208,15 +208,12 @@ extension Date {
     }
     
     func isEndOfMonth() -> Bool {
-        let month = Calendar.current.dateInterval(of: .month, for: self)
+        guard let dayRange = Calendar.current.range(of: .day, in: .month, for: self) else { return false }
+        let lastDay = dayRange.upperBound - 1
         
-        if let month = month {
-            let lastDayOfMonth = month.end
-            
-            return Calendar.current.isDate(self, inSameDayAs: lastDayOfMonth)
-        }
+        let components = Calendar.current.dateComponents([.day, .hour, .minute, .second], from: self)
         
-        return false
+        return components.day == lastDay && components.hour == 23 && components.second == 59 && components.minute == 59
     }
     
     func isStartOfYear() -> Bool {
@@ -232,15 +229,12 @@ extension Date {
     }
     
     func isEndOfYear() -> Bool {
-        let year = Calendar.current.dateInterval(of: .year, for: self)
+        guard let monthRange = Calendar.current.range(of: .month, in: .year, for: self) else { return false }
+        let lastMonth = monthRange.upperBound - 1
         
-        if let year = year {
-            let firstDayOfYear = year.end
-            
-            return Calendar.current.isDate(self, inSameDayAs: firstDayOfYear)
-        }
+        let components = Calendar.current.dateComponents([.month, .day, .hour, .minute, .second], from: self)
         
-        return false
+        return components.month == lastMonth && self.isEndOfMonth()
     }
 }
 

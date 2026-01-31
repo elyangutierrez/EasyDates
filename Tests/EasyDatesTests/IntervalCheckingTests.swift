@@ -85,8 +85,8 @@ func isStartOfDayTest() async throws {
 }
 
 @Test
-func isEndOfDayTest() async throws {
-    let components = DateComponents(year: 2026, month: 1, day: 30, hour: 2, minute: 1, second: 0)
+func isNotStartOfDayTest() async throws {
+    let components = DateComponents(year: 2026, month: 1, day: 30, hour: 2, minute: 34, second: 12)
     
     let invalidStartOfDay = Calendar.current.date(from: components)
     
@@ -97,6 +97,36 @@ func isEndOfDayTest() async throws {
     }
     
     #expect(invalidStartOfDay!.isStartOfDay() == false)
+}
+
+@Test
+func isEndOfDayTest() async throws {
+    let components = DateComponents(year: 2026, month: 1, day: 30, hour: 23, minute: 59, second: 59)
+    
+    let endOfDay = Calendar.current.date(from: components)
+    
+    do {
+        try #require(endOfDay != nil)
+    } catch {
+        print(error.localizedDescription)
+    }
+    
+    #expect(endOfDay!.isEndOfDay())
+}
+
+@Test
+func isNotEndOfDayTest() async throws {
+    let components = DateComponents(year: 2026, month: 1, day: 30, hour: 2, minute: 1, second: 0)
+    
+    let invalidEndOfDay = Calendar.current.date(from: components)
+    
+    do {
+        try #require(invalidEndOfDay != nil)
+    } catch {
+        print(error.localizedDescription)
+    }
+    
+    #expect(invalidEndOfDay!.isEndOfDay() == false)
 }
 
 @Test
@@ -197,27 +227,93 @@ func isNotStartOfMonthTest() async throws {
     #expect(invalidStartOfMonth!.isStartOfMonth() == false)
 }
 
-//@Test
-//func isEndOfMonthTest() async throws {
-//    let components = DateComponents(year: 2026, month: 1, day: 31, hour: 23, minute: 59, second: 59)
-//    
-//    let endOfMonth = Calendar.current.date(from: components)
-//    
-//    do {
-//        try #require(endOfMonth != nil)
-//    } catch {
-//        print(error.localizedDescription)
-//    }
-//    
-//    #expect(endOfMonth!.isEndOfMonth())
-//}
-//
-//@Test
-//func isStartOfYearTest() async throws {
-//    
-//}
-//
-//@Test
-//func isEndOfYearTest() async throws {
-//    
-//}
+@Test
+func isEndOfMonthTest() async throws {
+    let components = DateComponents(year: 2026, month: 1, day: 31, hour: 23, minute: 59, second: 59)
+    
+    let endOfMonth = Calendar.current.date(from: components)
+    
+    do {
+        try #require(endOfMonth != nil)
+    } catch {
+        print(error.localizedDescription)
+    }
+    
+    #expect(endOfMonth!.isEndOfMonth())
+}
+
+@Test
+func isNotEndOfMonthTest() async throws {
+    let components = DateComponents(year: 2026, month: 1, day: 25, hour: 21, minute: 4, second: 34)
+    
+    let invalidEndOfMonth = Calendar.current.date(from: components)
+    
+    do {
+        try #require(invalidEndOfMonth != nil)
+    } catch {
+        print(error.localizedDescription)
+    }
+    
+    #expect(invalidEndOfMonth!.isEndOfMonth() == false)
+}
+
+@Test
+func isStartOfYearTest() async throws {
+    let components = DateComponents(year: 2026, month: 1, day: 1, hour: 0, minute: 0, second: 0)
+    
+    let startOfYear = Calendar.current.date(from: components)
+    
+    do {
+        try #require(startOfYear != nil)
+    } catch {
+        print(error.localizedDescription)
+    }
+    
+    #expect(startOfYear!.isStartOfYear())
+}
+
+@Test
+func isNotStartOfYearTest() async throws {
+    let components = DateComponents(year: 2026, month: 1, day: 3, hour: 4, minute: 34, second: 11)
+    
+    let invalidStartOfYear = Calendar.current.date(from: components)
+    
+    do {
+        try #require(invalidStartOfYear != nil)
+    } catch {
+        print(error.localizedDescription)
+    }
+    
+    #expect(invalidStartOfYear!.isStartOfYear() == false)
+}
+
+@Test
+func isEndOfYearTest() async throws {
+    let components = DateComponents(year: 2026, month: 12, day: 31, hour: 23, minute: 59, second: 59)
+    
+    let endOfYear = Calendar.current.date(from: components)
+    
+    do {
+        try #require(endOfYear != nil)
+    } catch {
+        print(error.localizedDescription)
+    }
+    
+    #expect(endOfYear!.isEndOfYear())
+}
+
+@Test
+func isNotEndOfYearTest() async throws {
+    let components = DateComponents(year: 2026, month: 12, day: 5, hour: 23, minute: 59, second: 59)
+    
+    let invalidEndOfYear = Calendar.current.date(from: components)
+    
+    do {
+        try #require(invalidEndOfYear != nil)
+    } catch {
+        print(error.localizedDescription)
+    }
+    
+    #expect(invalidEndOfYear!.isEndOfYear() == false)
+}
+
